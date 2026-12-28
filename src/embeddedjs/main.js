@@ -233,6 +233,14 @@ function drawBtIcon(cx, cy) {
 // a body-coloured sector inside the outer one.
 const batteryFont = getFont("RobotoCondensed-Bold", 14);
 function drawBatteryIcon(cx, cy) {
+    // Faint full-circle track behind the arc so the gauge reads as a
+    // complete circle and the centred number looks symmetric.
+    const track = render.makeColor(
+        (settings.iconColor.r + settings.bgColor.r) >> 1,
+        (settings.iconColor.g + settings.bgColor.g) >> 1,
+        (settings.iconColor.b + settings.bgColor.b) >> 1);
+    render.drawCircle(track, cx, cy, 13, 0, 360);
+    render.drawCircle(bgColor, cx, cy, 11, 0, 360);
     const sweep = Math.round(360 * batteryPercent / 100);
     if (sweep > 0) {
         render.drawCircle(iconColor, cx, cy, 13, 0, sweep);
