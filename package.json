@@ -1,0 +1,51 @@
+{
+  "name": "vitality-emery",
+  "author": "jlong",
+  "version": "1.0.0",
+  "keywords": [
+    "pebble-app"
+  ],
+  "private": true,
+  "dependencies": {
+    "@rebble/clay": "^1.1.0"
+  },
+  "pebble": {
+    "displayName": "Vitality",
+    "uuid": "c6e37f24-de4d-4e2a-a735-234f8e955304",
+    "projectType": "moddable",
+    "sdkVersion": "3",
+    "enableMultiJS": true,
+    "targetPlatforms": [
+      "emery"
+    ],
+    "watchapp": {
+      "watchface": true
+    },
+    "capabilities": [
+      "health",
+      "configurable"
+    ],
+    "messageKeys": [
+      "KEY_LANGUAGE",
+      "KEY_DATE_FORMAT",
+      "KEY_LEADING_ZERO",
+      "KEY_BT_VIBRATE",
+      "KEY_TOP_INFO",
+      "KEY_MID_INFO",
+      "KEY_BOT_INFO",
+      "KEY_STEP_GOAL",
+      "KEY_FG_COLOR",
+      "KEY_BG_COLOR",
+      "KEY_TIME_COLOR",
+      "KEY_DATE_COLOR",
+      "KEY_TEXT_COLOR",
+      "KEY_ICON_COLOR",
+      "KEY_PROGRESS_COLOR",
+      "KEY_PROGRESS_BG_COLOR",
+      "KEY_AVERAGE_COLOR"
+    ],
+    "resources": {
+      "media": []
+    }
+  }
+}

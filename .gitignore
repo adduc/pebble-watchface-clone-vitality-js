@@ -1,0 +1,8 @@
+# Build output (pebble build)
+build/
+# Node dependencies (pebble package install)
+node_modules/
+# Editor / OS noise
+.DS_Store
+*.swp# Waf build lock file
+.lock-waf_linux_build
