@@ -200,18 +200,27 @@ function drawCentered(str, font, color, y) {
     render.drawText(str, font, color, (render.width - w) / 2, y);
 }
 
-// Bluetooth rune, redrawn with Poco lines (original was hand-drawn in C):
-// a vertical stem with two triangles meeting at the centre.
+// Bluetooth rune, redrawn with Poco lines (original was hand-drawn in C).
+// Structure decoded from the original 11x18 bitmap: a vertical stem, two
+// triangular flags on the right (stem-end -> tip -> mid), and two arms on
+// the left meeting at mid-height. NOT four diagonals through the centre,
+// which is what made it read as an asterisk.
+// Every diagonal is exactly 45 degrees (dx == dy) so it rasterises as solid
+// pixels instead of faint anti-aliased ones.
 function drawBtIcon(cx, cy) {
-    const t = 3;
+    const t = 2;
     if (isConnected) {
-        // Geometry copied from the original 11x18 bitmap: diagonals
-        // span only the middle 61% of the stem, meeting at one point.
-        render.drawLine(cx, cy - 12, cx, cy + 12, iconColor, 1);
-        render.drawLine(cx - 8, cy - 8, cx, cy, iconColor, 1);
-        render.drawLine(cx + 8, cy - 8, cx, cy, iconColor, 1);
-        render.drawLine(cx - 8, cy + 8, cx, cy, iconColor, 1);
-        render.drawLine(cx + 8, cy + 8, cx, cy, iconColor, 1);
+        // Stem.
+        render.drawLine(cx, cy - 12, cx, cy + 12, iconColor, t);
+        // Upper-right flag: top of stem -> tip -> centre (45 deg).
+        render.drawLine(cx, cy - 12, cx + 6, cy - 6, iconColor, t);
+        render.drawLine(cx + 6, cy - 6, cx, cy, iconColor, t);
+        // Lower-right flag: centre -> tip -> bottom of stem (45 deg).
+        render.drawLine(cx, cy, cx + 6, cy + 6, iconColor, t);
+        render.drawLine(cx + 6, cy + 6, cx, cy + 12, iconColor, t);
+        // Left arms: tips -> centre (45 deg).
+        render.drawLine(cx - 7, cy - 7, cx, cy, iconColor, t);
+        render.drawLine(cx, cy, cx - 7, cy + 7, iconColor, t);
     } else {
         render.drawLine(cx - 7, cy - 8, cx + 7, cy + 8, iconColor, t);
         render.drawLine(cx + 7, cy - 8, cx - 7, cy + 8, iconColor, t);
