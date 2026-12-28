@@ -42,6 +42,7 @@ const DEFAULT_SETTINGS = {
     language: 0,        // 0 EN, 1 ES, 2 DE, 3 NL, 4 FR, 5 IT
     dateFormat: 0,      // 0 "DayName, Month Day", 1 "DayName, Day Month"
     leadingZero: false,
+    hour12: false,
     btVibrate: false,
     topInfo: 0,         // 0 Steps, 1 Distance, 2 Calories,
     midInfo: 1,         // 3 Sleep, 4 Deep Sleep, 5 Active Time
@@ -294,7 +295,7 @@ function drawScreen(event) {
 
     // Time: follow the watch's 12/24h preference, as the original did.
     let hours = now.getHours();
-    if (watch.hour12) hours = hours % 12 || 12;
+    if (watch.hour12 || settings.hour12) hours = hours % 12 || 12;
     const hourStr = settings.leadingZero ? String(hours).padStart(2, "0")
                                          : String(hours);
     drawCentered(`${hourStr}:${String(now.getMinutes()).padStart(2, "0")}`,
@@ -333,7 +334,7 @@ checkConnection();
 
 // --- Clay settings ----------------------------------------------------------
 const MESSAGE_KEYS = [
-    "KEY_LANGUAGE", "KEY_DATE_FORMAT", "KEY_LEADING_ZERO", "KEY_BT_VIBRATE",
+    "KEY_LANGUAGE", "KEY_DATE_FORMAT", "KEY_LEADING_ZERO", "KEY_HOUR12", "KEY_BT_VIBRATE",
     "KEY_TOP_INFO", "KEY_MID_INFO", "KEY_BOT_INFO", "KEY_STEP_GOAL",
     "KEY_FG_COLOR", "KEY_BG_COLOR", "KEY_TIME_COLOR", "KEY_DATE_COLOR",
     "KEY_TEXT_COLOR", "KEY_ICON_COLOR", "KEY_PROGRESS_COLOR",
@@ -354,6 +355,7 @@ new Message({
         if (v("KEY_LANGUAGE") !== undefined) settings.language = Number(v("KEY_LANGUAGE"));
         if (v("KEY_DATE_FORMAT") !== undefined) settings.dateFormat = Number(v("KEY_DATE_FORMAT"));
         if (v("KEY_LEADING_ZERO") !== undefined) settings.leadingZero = v("KEY_LEADING_ZERO") === 1;
+        if (v("KEY_HOUR12") !== undefined) settings.hour12 = v("KEY_HOUR12") === 1;
         if (v("KEY_BT_VIBRATE") !== undefined) settings.btVibrate = v("KEY_BT_VIBRATE") === 1;
         if (v("KEY_TOP_INFO") !== undefined) settings.topInfo = Number(v("KEY_TOP_INFO"));
         if (v("KEY_MID_INFO") !== undefined) settings.midInfo = Number(v("KEY_MID_INFO"));

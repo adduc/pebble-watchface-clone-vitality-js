@@ -29,6 +29,7 @@
       "KEY_LANGUAGE",
       "KEY_DATE_FORMAT",
       "KEY_LEADING_ZERO",
+      "KEY_HOUR12",
       "KEY_BT_VIBRATE",
       "KEY_TOP_INFO",
       "KEY_MID_INFO",
