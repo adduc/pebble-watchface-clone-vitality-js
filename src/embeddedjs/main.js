@@ -17,8 +17,8 @@ const render = new Poco(screen);
 
 // --- Layout (200x228) -------------------------------------------------------
 const HEADER_H = 105;          // 77 * 228/168
-const TIME_Y = 2;
-const DATE_Y = 77;             // 58 * 228/168
+const TIME_Y = -2;             // up 4px to restore the original time→date gap
+const DATE_Y = 79;             // 58 * 228/168, down 2px to widen the gap
 const HEALTH_FIRST_Y = 118;    // 86 * 228/168
 const HEALTH_PITCH = 30;       // 22 * 228/168
 const BAR_Y = 206;             // 152 * 228/168
