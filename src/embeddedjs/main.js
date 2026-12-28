@@ -205,11 +205,13 @@ function drawCentered(str, font, color, y) {
 function drawBtIcon(cx, cy) {
     const t = 3;
     if (isConnected) {
-        render.drawLine(cx, cy - 12, cx, cy + 12, iconColor, t);
-        render.drawLine(cx - 7, cy - 8, cx, cy, iconColor, t);
-        render.drawLine(cx + 7, cy - 8, cx, cy, iconColor, t);
-        render.drawLine(cx - 7, cy + 8, cx, cy, iconColor, t);
-        render.drawLine(cx + 7, cy + 8, cx, cy, iconColor, t);
+        // Geometry copied from the original 11x18 bitmap: diagonals
+        // span only the middle 61% of the stem, meeting at one point.
+        render.drawLine(cx, cy - 12, cx, cy + 12, iconColor, 1);
+        render.drawLine(cx - 8, cy - 8, cx, cy, iconColor, 1);
+        render.drawLine(cx + 8, cy - 8, cx, cy, iconColor, 1);
+        render.drawLine(cx - 8, cy + 8, cx, cy, iconColor, 1);
+        render.drawLine(cx + 8, cy + 8, cx, cy, iconColor, 1);
     } else {
         render.drawLine(cx - 7, cy - 8, cx + 7, cy + 8, iconColor, t);
         render.drawLine(cx + 7, cy - 8, cx - 7, cy + 8, iconColor, t);
