@@ -231,7 +231,7 @@ function drawBtIcon(cx, cy) {
 // The ring is drawn as an arc spanning batteryPercent of the circle;
 // Poco's drawCircle fills a disc sector, so the ring is made by painting
 // a body-coloured sector inside the outer one.
-const batteryFont = new render.Font("Gothic-Bold", 14);
+const batteryFont = getFont("Cuyabra-Bold", 14);
 function drawBatteryIcon(cx, cy) {
     const sweep = Math.round(360 * batteryPercent / 100);
     if (sweep > 0) {
