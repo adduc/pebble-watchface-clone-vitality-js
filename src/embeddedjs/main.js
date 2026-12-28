@@ -17,8 +17,8 @@ const render = new Poco(screen);
 
 // --- Layout (200x228) -------------------------------------------------------
 const HEADER_H = 105;          // 77 * 228/168
-const TIME_Y = 6;
-const DATE_Y = 81;             // 58 * 228/168
+const TIME_Y = 2;
+const DATE_Y = 77;             // 58 * 228/168
 const HEALTH_FIRST_Y = 118;    // 86 * 228/168
 const HEALTH_PITCH = 30;       // 22 * 228/168
 const BAR_Y = 206;             // 152 * 228/168
