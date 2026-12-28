@@ -349,13 +349,15 @@ new Message({
     onReadable() {
         const msg = this.read();
         const v = (k) => msg.get(k);
-        if (v("KEY_LANGUAGE") !== undefined) settings.language = v("KEY_LANGUAGE");
-        if (v("KEY_DATE_FORMAT") !== undefined) settings.dateFormat = v("KEY_DATE_FORMAT");
+        // Clay serialises select values as strings; coerce the numeric
+        // fields so strict comparisons and switches keep working.
+        if (v("KEY_LANGUAGE") !== undefined) settings.language = Number(v("KEY_LANGUAGE"));
+        if (v("KEY_DATE_FORMAT") !== undefined) settings.dateFormat = Number(v("KEY_DATE_FORMAT"));
         if (v("KEY_LEADING_ZERO") !== undefined) settings.leadingZero = v("KEY_LEADING_ZERO") === 1;
         if (v("KEY_BT_VIBRATE") !== undefined) settings.btVibrate = v("KEY_BT_VIBRATE") === 1;
-        if (v("KEY_TOP_INFO") !== undefined) settings.topInfo = v("KEY_TOP_INFO");
-        if (v("KEY_MID_INFO") !== undefined) settings.midInfo = v("KEY_MID_INFO");
-        if (v("KEY_BOT_INFO") !== undefined) settings.botInfo = v("KEY_BOT_INFO");
+        if (v("KEY_TOP_INFO") !== undefined) settings.topInfo = Number(v("KEY_TOP_INFO"));
+        if (v("KEY_MID_INFO") !== undefined) settings.midInfo = Number(v("KEY_MID_INFO"));
+        if (v("KEY_BOT_INFO") !== undefined) settings.botInfo = Number(v("KEY_BOT_INFO"));
         if (v("KEY_STEP_GOAL") !== undefined) settings.stepGoal = v("KEY_STEP_GOAL");
         if (v("KEY_FG_COLOR") !== undefined) settings.fgColor = colorFromInt(v("KEY_FG_COLOR"));
         if (v("KEY_BG_COLOR") !== undefined) settings.bgColor = colorFromInt(v("KEY_BG_COLOR"));

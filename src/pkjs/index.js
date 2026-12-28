@@ -1,5 +1,8 @@
 var Clay = require("@rebble/clay");
 var clayConfig = require("./config");
+// name -> message-key index, same map the Clay bundle uses internally;
+// clay.getSettings() returns settings keyed by those indices.
+var messageKeys = require("message_keys");
 
 // Clay renders the settings page and parses the saved response. Event
 // handling is taken over manually (autoHandleEvents: false) so the
@@ -38,12 +41,13 @@ Pebble.addEventListener("showConfiguration", function() {
 Pebble.addEventListener("webviewclosed", function(e) {
   if (!e || !e.response) { return; }
   var settings = clay.getSettings(e.response);
-  if (settings.KEY_RESET === 1 || settings.KEY_RESET === true) {
+  var resetKey = messageKeys.KEY_RESET;
+  if (settings[resetKey] === 1 || settings[resetKey] === true) {
     Object.keys(RESET_DEFAULTS).forEach(function(k) {
-      settings[k] = RESET_DEFAULTS[k];
+      settings[messageKeys[k]] = RESET_DEFAULTS[k];
     });
   }
-  delete settings.KEY_RESET;
+  delete settings[resetKey];
   Pebble.sendAppMessage(settings, function() {
     console.log("Sent config data to Pebble");
   }, function(error) {
