@@ -200,36 +200,32 @@ function drawCentered(str, font, color, y) {
     render.drawText(str, font, color, (render.width - w) / 2, y);
 }
 
-// Bluetooth rune, redrawn with Poco lines (original was hand-drawn in C).
+// Bluetooth rune, redrawn with Poco lines (original was hand-drawn in C):
+// a vertical stem with two triangles meeting at the centre.
 function drawBtIcon(cx, cy) {
     const t = 3;
     if (isConnected) {
-        render.drawLine(cx - 11, cy - 12, cx + 11, cy - 12, iconColor, t);
-        render.drawLine(cx - 11, cy + 12, cx + 11, cy + 12, iconColor, t);
-        render.drawLine(cx - 11, cy - 12, cx, cy, iconColor, t);
-        render.drawLine(cx + 11, cy - 12, cx, cy, iconColor, t);
-        render.drawLine(cx - 11, cy + 12, cx, cy, iconColor, t);
-        render.drawLine(cx + 11, cy + 12, cx, cy, iconColor, t);
-        render.drawLine(cx - 11, cy - 12, cx + 11, cy + 12, iconColor, t);
+        render.drawLine(cx, cy - 12, cx, cy + 12, iconColor, t);
+        render.drawLine(cx - 7, cy - 12, cx, cy, iconColor, t);
+        render.drawLine(cx + 7, cy - 12, cx, cy, iconColor, t);
+        render.drawLine(cx - 7, cy + 12, cx, cy, iconColor, t);
+        render.drawLine(cx + 7, cy + 12, cx, cy, iconColor, t);
     } else {
-        render.drawLine(cx - 9, cy - 9, cx + 9, cy + 9, iconColor, t);
-        render.drawLine(cx + 9, cy - 9, cx - 9, cy + 9, iconColor, t);
+        render.drawLine(cx - 7, cy - 12, cx + 7, cy + 12, iconColor, t);
+        render.drawLine(cx + 7, cy - 12, cx - 7, cy + 12, iconColor, t);
     }
 }
 
-// Small horizontal battery outline with a fill, right-hand side.
+// Circular battery gauge with the percentage inside, as in the original.
+// Poco's drawCircle fills a disc, so the ring is made by painting a
+// body-coloured disc inside the outer one.
+const batteryFont = new render.Font("Gothic-Bold", 14);
 function drawBatteryIcon(cx, cy) {
-    const w = 30, h = 12;
-    const x = cx - w / 2, y = cy - h / 2;
-    render.drawLine(x, y, x + w, y, iconColor, 2);
-    render.drawLine(x, y + h, x + w, y + h, iconColor, 2);
-    render.drawLine(x, y, x, y + h, iconColor, 2);
-    render.drawLine(x + w, y, x + w, y + h, iconColor, 2);
-    render.fillRectangle(iconColor, x + w + 2, y + 3, 3, h - 6);
-    const fillW = Math.round((batteryPercent / 100) * (w - 4));
-    if (fillW > 0) {
-        render.fillRectangle(iconColor, x + 2, y + 2, fillW, h - 4);
-    }
+    render.drawCircle(iconColor, cx, cy, 13);
+    render.drawCircle(bgColor, cx, cy, 11);
+    const str = String(Math.round(batteryPercent));
+    const w = render.getTextWidth(str, batteryFont);
+    render.drawText(str, batteryFont, iconColor, cx - w / 2, cy - 7);
 }
 
 function drawProgressBar(steps, average) {
