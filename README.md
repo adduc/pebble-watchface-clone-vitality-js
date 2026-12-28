@@ -28,7 +28,9 @@ scaled by 200/144 horizontally and 228/168 vertically.
   average-steps marker, as in the original. A goal of 0 uses the
   7-day daily average as the target.
 * Right-hand Bluetooth rune and battery outline, redrawn with Poco
-  lines (the original's were hand-drawn in C).
+  lines (the original's were hand-drawn in C). The battery % sits in a
+  faint full-circle gauge and uses VecTerminus Medium (14 px), a
+  vectorized bitmap mono font, for crisp small-size legibility.
 
 ## Settings (Clay)
 

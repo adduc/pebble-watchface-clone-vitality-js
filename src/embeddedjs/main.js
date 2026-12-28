@@ -231,7 +231,7 @@ function drawBtIcon(cx, cy) {
 // The ring is drawn as an arc spanning batteryPercent of the circle;
 // Poco's drawCircle fills a disc sector, so the ring is made by painting
 // a body-coloured sector inside the outer one.
-const batteryFont = getFont("RobotoCondensed-Bold", 14);
+const batteryFont = getFont("VecTerminus14-Medium", 14);
 function drawBatteryIcon(cx, cy) {
     // Faint full-circle track behind the arc so the gauge reads as a
     // complete circle and the centred number looks symmetric.
