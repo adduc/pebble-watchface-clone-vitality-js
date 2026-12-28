@@ -32,6 +32,31 @@ var RESET_DEFAULTS = {
   KEY_STEP_GOAL: 10000
 };
 
+// The page renders its initial fields from the webview's "clay-settings"
+// localStorage cache, which holds page-form values (selects as strings,
+// toggles as booleans). On reset we rewrite the cache too, so the next
+// open of the settings page shows the defaults.
+var RESET_PAGE_DEFAULTS = {
+  KEY_FG_COLOR: 0x000000,
+  KEY_BG_COLOR: 0x0055AA,
+  KEY_TIME_COLOR: 0xFFFFFF,
+  KEY_DATE_COLOR: 0x00AAFF,
+  KEY_TEXT_COLOR: 0xFFFFFF,
+  KEY_ICON_COLOR: 0xFFFFFF,
+  KEY_PROGRESS_COLOR: 0x0055AA,
+  KEY_PROGRESS_BG_COLOR: 0x00AAFF,
+  KEY_AVERAGE_COLOR: 0xFFFFFF,
+  KEY_LANGUAGE: "0",
+  KEY_DATE_FORMAT: "0",
+  KEY_LEADING_ZERO: false,
+  KEY_BT_VIBRATE: false,
+  KEY_TOP_INFO: "0",
+  KEY_MID_INFO: "1",
+  KEY_BOT_INFO: "2",
+  KEY_STEP_GOAL: 10000,
+  KEY_RESET: false
+};
+
 var clay = new Clay(clayConfig, null, { autoHandleEvents: false });
 
 Pebble.addEventListener("showConfiguration", function() {
@@ -46,6 +71,7 @@ Pebble.addEventListener("webviewclosed", function(e) {
     Object.keys(RESET_DEFAULTS).forEach(function(k) {
       settings[messageKeys[k]] = RESET_DEFAULTS[k];
     });
+    clay.setSettings(RESET_PAGE_DEFAULTS);
   }
   delete settings[resetKey];
   Pebble.sendAppMessage(settings, function() {
