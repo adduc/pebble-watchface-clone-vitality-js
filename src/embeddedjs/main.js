@@ -110,20 +110,13 @@ const LANGUAGES = [
 ];
 
 // --- Health -----------------------------------------------------------------
-function startOfDay(t) {
-    const d = new Date(t);
-    d.setHours(0, 0, 0, 0);
-    return d.getTime();
-}
-
-// On real hardware Health.metric.get() returns 0 while query() over a time
-// range returns the true value, so every metric is read via query(). Sleep
-// looks back a full day; the rest are today-so-far.
+// On real hardware Health.metric.get() returns 0, and a start-of-day window
+// returns 0 for steps, while a rolling 24h query returns the true value —
+// so every metric is read as a rolling 24h sum via query().
 function metric(name) {
     try {
         const end = Date.now();
-        const start = name.startsWith("sleep") ? end - 24 * 3600 * 1000
-                         : startOfDay(end);
+        const start = end - 24 * 3600 * 1000;
         const v = Health.metric.query({
             metric: name, start, end, aggregation: "sum", scope: "daily"
         });
