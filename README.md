@@ -54,6 +54,33 @@ Emulator health data can be injected with `pebble emu-steps`,
 `pebble emu-distance`, `pebble emu-calories`, `pebble emu-sleep`,
 `pebble emu-active-time` and `pebble emu-battery`.
 
+## Measuring CPU effort (emulator)
+
+This is the JS side of a comparison against the pure-C port in
+`../vitality-c`. The watchface runs inside the `qemu-pebble` emulator
+process, so CPU effort can be sampled from the host: read `utime`+`stime`
+(the 14th and 15th fields of `/proc/<pid>/stat`, in 100 Hz ticks) for
+`pgrep -x qemu-pebble` before and after a fixed window and divide by 100.
+
+Two 180-second windows per build, run in opposite order to cancel drift:
+
+| Build        | Round 1 | Round 2 | Avg / 180 s  |
+|--------------|---------|---------|--------------|
+| JS (Alloy)   | 12.35 s | 12.34 s | 12.35 CPU-s  |
+| C (native)   | 10.16 s | 10.19 s | 10.18 CPU-s  |
+
+About 10 s is shared QEMU overhead (idle loop, framebuffer, emulated
+firmware) and cancels out. The ~2.2 CPU-s delta per 3 minutes (~21%,
+≈0.7 s of extra emulated CPU per minute-redraw) is the app-compute
+difference: Moddable XS interpreting the JS health reads, formatting and
+Poco draw calls, versus the same work done by natively emulated ARM code.
+Together with the in-app counters (JS: 1 redraw + 6 health queries per
+minute; C: 1 redraw + 5 queries) this says the work per minute is the
+same, but the JS build pays a VM-interpreter premium for doing it. The
+Moddable runtime runs on-watch for Alloy (it is bundled in the .pbw), so
+the relative delta carries to real hardware — but e-paper refresh and the
+BLE radio still dominate, so the battery impact stays small.
+
 ## Notes / deliberate differences
 
 * Health comes from `pebble/health` (today's totals + 7-day average
