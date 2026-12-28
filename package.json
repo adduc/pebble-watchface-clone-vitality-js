@@ -42,7 +42,8 @@
       "KEY_ICON_COLOR",
       "KEY_PROGRESS_COLOR",
       "KEY_PROGRESS_BG_COLOR",
-      "KEY_AVERAGE_COLOR"
+      "KEY_AVERAGE_COLOR",
+      "KEY_RESET"
     ],
     "resources": {
       "media": []

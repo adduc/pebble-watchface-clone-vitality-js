@@ -38,7 +38,10 @@ Same sections as the original: nine colours, language (EN/ES/DE/NL/FR/IT
 day/month names), date format, leading zero, BT-disconnect vibration,
 the three health slots, and a daily step-goal slider (0–20,000).
 12/24-hour follows the watch's own preference, as the original did.
-Settings persist in `localStorage` on the watch.
+Settings persist in `localStorage` on the watch. A "Reset all settings to
+defaults on save" toggle at the bottom of the page makes the phone side
+send every key's default value (the toggle itself is stripped from the
+message, so it reads as off next time).
 
 ## Building
 

@@ -179,6 +179,22 @@ module.exports = [
     "capabilities": ["HEALTH"]
   },
   {
+    "type": "section",
+    "items": [
+      {
+        "type": "heading",
+        "size": 4,
+        "defaultValue": "Reset"
+      },
+      {
+        "type": "toggle",
+        "messageKey": "KEY_RESET",
+        "label": "Reset all settings to defaults on save",
+        "defaultValue": false
+      }
+    ]
+  },
+  {
     "type": "submit",
     "defaultValue": "Save"
   }
