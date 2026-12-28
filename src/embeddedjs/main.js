@@ -278,8 +278,10 @@ function drawScreen(event) {
     drawCentered(formatHealth(settings.midInfo), healthFont, textColor, HEALTH_FIRST_Y + HEALTH_PITCH);
     drawCentered(formatHealth(settings.botInfo), healthFont, textColor, HEALTH_FIRST_Y + 2 * HEALTH_PITCH);
 
-    drawBtIcon(182, HEALTH_FIRST_Y + 12);
-    drawBatteryIcon(182, HEALTH_FIRST_Y + 2 * HEALTH_PITCH + 12);
+    // Icons sit inset from the outer text lines, as in the original
+    // (BT centre 99.5, battery 129.5 on Basalt -> 135 / 176 on Emery).
+    drawBtIcon(176, 135);
+    drawBatteryIcon(176, 176);
 
     drawProgressBar(steps, average);
     render.end();
