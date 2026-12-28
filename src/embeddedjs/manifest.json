@@ -22,7 +22,7 @@
 			},
 			{
 				"source": "./assets/Cuyabra-Bold",
-				"size": 24,
+				"size": 21,
 				"monochrome": true,
 				"blocks": ["Basic Latin"]
 			}
