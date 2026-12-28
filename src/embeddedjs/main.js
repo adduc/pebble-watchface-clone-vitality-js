@@ -34,7 +34,7 @@ function getFont(name, size) {
     return font;
 }
 const timeFont = getFont("RobotoCondensed-Bold", 76);
-const dateFont = getFont("Cuyabra-Bold", 28);
+const dateFont = getFont("Cuyabra-Bold", 24);
 const healthFont = getFont("Cuyabra-Bold", 21);
 
 // --- Settings ---------------------------------------------------------------

@@ -14,8 +14,9 @@ scaled by 200/144 horizontally and 228/168 vertically.
 * **Header** (FG colour, default black): big time + date, centred.
   The time uses the original's Roboto Condensed Bold, bundled as a
   custom font at 76 px (55 px on Basalt). Date and health lines use the
-  original's Cuyabra Bold, also bundled as custom fonts (28 px date,
-  21 px health). Cuyabra Bold is (c) N\u00e9stor Jairo Delgado Giraldo,
+  original's Cuyabra Bold, also bundled as custom fonts (24 px date,
+  21 px health — 28 px overflowed the 200 px width). Cuyabra Bold is
+  (c) N\u00e9stor Jairo Delgado Giraldo,
   licensed under the SIL Open Font License 1.1.
 * **Three centred health lines** on the body background (BG colour,
   default dark blue), 30 px pitch, each independently configurable:
