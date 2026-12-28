@@ -15,6 +15,12 @@
 				"blocks": ["Basic Latin"]
 			},
 			{
+				"source": "./assets/RobotoCondensed-Bold",
+				"size": 14,
+				"monochrome": true,
+				"blocks": ["Basic Latin"]
+			},
+			{
 				"source": "./assets/Cuyabra-Bold",
 				"size": 24,
 				"monochrome": true,
