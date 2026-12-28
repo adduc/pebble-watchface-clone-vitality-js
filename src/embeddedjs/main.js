@@ -93,6 +93,9 @@ function updateColors() {
 }
 updateColors();
 
+// Instrumentation counters for battery-effort baselining (logged each redraw).
+const counters = { draws: 0, queries: 0, samples: 0 };
+
 // --- Localised day / month names (from the original) ------------------------
 const LANGUAGES = [
     { days: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
@@ -114,6 +117,7 @@ const LANGUAGES = [
 // returns 0 for steps, while a rolling 24h query returns the true value —
 // so every metric is read as a rolling 24h sum via query().
 function metric(name) {
+    counters.queries++;
     try {
         const end = Date.now();
         const start = end - 24 * 3600 * 1000;
@@ -127,6 +131,7 @@ function metric(name) {
 }
 
 function averageSteps() {
+    counters.queries++;
     try {
         const WEEK = 7 * 24 * 60 * 60 * 1000;
         const v = Health.metric.query({
@@ -181,6 +186,7 @@ function formatHealth(kind) {
 let batteryPercent = 100;
 const battery = new Battery({
     onSample() {
+        counters.samples++;
         batteryPercent = this.sample().percent;
         drawScreen();
     }
@@ -273,6 +279,8 @@ function drawProgressBar(steps, average) {
 }
 
 function drawScreen(event) {
+    counters.draws++;
+    console.log(`VITALITY t=${Date.now()} draws=${counters.draws} queries=${counters.queries} samples=${counters.samples}`);
     const now = event?.date ?? lastDate;
     if (event?.date) lastDate = event.date;
 
