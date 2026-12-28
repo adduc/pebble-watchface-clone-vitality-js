@@ -34,8 +34,8 @@ function getFont(name, size) {
     return font;
 }
 const timeFont = getFont("RobotoCondensed-Bold", 76);
-const dateFont = new render.Font("Gothic-Bold", 28);
-const healthFont = new render.Font("Gothic-Bold", 24);
+const dateFont = getFont("Cuyabra-Bold", 28);
+const healthFont = getFont("Cuyabra-Bold", 24);
 
 // --- Settings ---------------------------------------------------------------
 const DEFAULT_SETTINGS = {
