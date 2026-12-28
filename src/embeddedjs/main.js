@@ -206,23 +206,27 @@ function drawBtIcon(cx, cy) {
     const t = 3;
     if (isConnected) {
         render.drawLine(cx, cy - 12, cx, cy + 12, iconColor, t);
-        render.drawLine(cx - 7, cy - 12, cx, cy, iconColor, t);
-        render.drawLine(cx + 7, cy - 12, cx, cy, iconColor, t);
-        render.drawLine(cx - 7, cy + 12, cx, cy, iconColor, t);
-        render.drawLine(cx + 7, cy + 12, cx, cy, iconColor, t);
+        render.drawLine(cx - 7, cy - 8, cx, cy, iconColor, t);
+        render.drawLine(cx + 7, cy - 8, cx, cy, iconColor, t);
+        render.drawLine(cx - 7, cy + 8, cx, cy, iconColor, t);
+        render.drawLine(cx + 7, cy + 8, cx, cy, iconColor, t);
     } else {
-        render.drawLine(cx - 7, cy - 12, cx + 7, cy + 12, iconColor, t);
-        render.drawLine(cx + 7, cy - 12, cx - 7, cy + 12, iconColor, t);
+        render.drawLine(cx - 7, cy - 8, cx + 7, cy + 8, iconColor, t);
+        render.drawLine(cx + 7, cy - 8, cx - 7, cy + 8, iconColor, t);
     }
 }
 
 // Circular battery gauge with the percentage inside, as in the original.
-// Poco's drawCircle fills a disc, so the ring is made by painting a
-// body-coloured disc inside the outer one.
+// The ring is drawn as an arc spanning batteryPercent of the circle;
+// Poco's drawCircle fills a disc sector, so the ring is made by painting
+// a body-coloured sector inside the outer one.
 const batteryFont = new render.Font("Gothic-Bold", 14);
 function drawBatteryIcon(cx, cy) {
-    render.drawCircle(iconColor, cx, cy, 13);
-    render.drawCircle(bgColor, cx, cy, 11);
+    const sweep = Math.round(360 * batteryPercent / 100);
+    if (sweep > 0) {
+        render.drawCircle(iconColor, cx, cy, 13, 0, sweep);
+        render.drawCircle(bgColor, cx, cy, 11, 0, sweep);
+    }
     const str = String(Math.round(batteryPercent));
     const w = render.getTextWidth(str, batteryFont);
     render.drawText(str, batteryFont, iconColor, cx - w / 2, cy - 7);
