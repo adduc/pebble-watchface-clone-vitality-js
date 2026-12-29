@@ -263,7 +263,10 @@ function drawBatteryIcon(cx, cy) {
         render.drawCircle(iconColor, cx, cy, 13, 0, sweep);
         render.drawCircle(bgColor, cx, cy, 11, 0, sweep);
     }
-    const str = String(Math.round(batteryPercent));
+    // Full battery shows "F" (one glyph) instead of "100", whose width at
+    // 14px would overhang the 22px gauge circle.
+    const str = batteryPercent >= 100 ? "F"
+                                      : String(Math.round(batteryPercent));
     const w = render.getTextWidth(str, batteryFont);
     render.drawText(str, batteryFont, iconColor, cx - w / 2, cy - 7);
 }
