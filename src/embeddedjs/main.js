@@ -34,7 +34,8 @@ function getFont(name, size) {
     return font;
 }
 const timeFont = getFont("RobotoCondensed-Bold", 76);
-const dateFont = getFont("Cuyabra-Bold", 24);
+// Date at 20px so the longest weekday+month fits the 200px line; health stays 24.
+const dateFont = getFont("Cuyabra-Bold", 20);
 const healthFont = getFont("Cuyabra-Bold", 24);
 
 // --- Settings ---------------------------------------------------------------
