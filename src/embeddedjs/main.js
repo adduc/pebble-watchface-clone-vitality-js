@@ -17,7 +17,7 @@ const render = new Poco(screen);
 
 // --- Layout (200x228) -------------------------------------------------------
 const HEADER_H = 105;          // 77 * 228/168
-const TIME_Y = -2;             // up 4px to restore the original time→date gap
+const TIME_Y = -5;             // up 3px more for a balanced 12/11/12 header rhythm
 const DATE_Y = 79;             // 58 * 228/168, down 2px to widen the gap
 const HEALTH_FIRST_Y = 116;    // 86 * 228/168, raised for the 24px health font
 const HEALTH_PITCH = 30;       // 22 * 228/168
