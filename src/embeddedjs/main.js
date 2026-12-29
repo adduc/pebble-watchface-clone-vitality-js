@@ -19,7 +19,7 @@ const render = new Poco(screen);
 const HEADER_H = 105;          // 77 * 228/168
 const TIME_Y = -2;             // up 4px to restore the original time→date gap
 const DATE_Y = 79;             // 58 * 228/168, down 2px to widen the gap
-const HEALTH_FIRST_Y = 118;    // 86 * 228/168
+const HEALTH_FIRST_Y = 116;    // 86 * 228/168, raised for the 24px health font
 const HEALTH_PITCH = 30;       // 22 * 228/168
 const BAR_Y = 206;             // 152 * 228/168
 const BAR_H = 22;              // 228 - 206
@@ -35,7 +35,7 @@ function getFont(name, size) {
 }
 const timeFont = getFont("RobotoCondensed-Bold", 76);
 const dateFont = getFont("Cuyabra-Bold", 24);
-const healthFont = getFont("Cuyabra-Bold", 21);
+const healthFont = getFont("Cuyabra-Bold", 24);
 
 // --- Settings ---------------------------------------------------------------
 const DEFAULT_SETTINGS = {
@@ -246,9 +246,6 @@ function drawBtIcon(cx, cy) {
 // Poco's drawCircle fills a disc sector, so the ring is made by painting
 // a body-coloured sector inside the outer one.
 const batteryFont = getFont("VecTerminus14-Medium", 14);
-// "100" (24px at 14px) overhangs the 22px inner circle, so 3 digits drop
-// to the 12px variant (20.6px) to stay inside the ring.
-const batteryFontSmall = getFont("VecTerminus12-Medium", 12);
 function drawBatteryIcon(cx, cy) {
     // Faint full-circle track behind the arc so the gauge reads as a
     // complete circle and the centred number looks symmetric.
@@ -264,10 +261,8 @@ function drawBatteryIcon(cx, cy) {
         render.drawCircle(bgColor, cx, cy, 11, 0, sweep);
     }
     const str = String(Math.round(batteryPercent));
-    const three = str.length >= 3;
-    const f = three ? batteryFontSmall : batteryFont;
-    const w = render.getTextWidth(str, f);
-    render.drawText(str, f, iconColor, cx - w / 2, cy - (three ? 6 : 7));
+    const w = render.getTextWidth(str, batteryFont);
+    render.drawText(str, batteryFont, iconColor, cx - w / 2, cy - 7);
 }
 
 function drawProgressBar(steps, average) {

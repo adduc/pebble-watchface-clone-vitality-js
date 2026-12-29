@@ -12,29 +12,17 @@
 				"source": "./assets/RobotoCondensed-Bold",
 				"size": 76,
 				"monochrome": true,
-				"blocks": ["Basic Latin"]
+				"characterList": "./assets/time.json"
 			},
 			{
 				"source": "./assets/VecTerminus14-Medium",
 				"size": 14,
 				"monochrome": true,
-				"blocks": ["Basic Latin"]
-			},
-			{
-				"source": "./assets/VecTerminus12-Medium",
-				"size": 12,
-				"monochrome": true,
-				"blocks": ["Basic Latin"]
+				"characterList": "./assets/digits.json"
 			},
 			{
 				"source": "./assets/Cuyabra-Bold",
 				"size": 24,
-				"monochrome": true,
-				"blocks": ["Basic Latin"]
-			},
-			{
-				"source": "./assets/Cuyabra-Bold",
-				"size": 21,
 				"monochrome": true,
 				"blocks": ["Basic Latin"]
 			}
