@@ -246,6 +246,9 @@ function drawBtIcon(cx, cy) {
 // Poco's drawCircle fills a disc sector, so the ring is made by painting
 // a body-coloured sector inside the outer one.
 const batteryFont = getFont("VecTerminus14-Medium", 14);
+// "100" (24px at 14px) overhangs the 22px inner circle, so 3 digits drop
+// to the 12px variant (20.6px) to stay inside the ring.
+const batteryFontSmall = getFont("VecTerminus12-Medium", 12);
 function drawBatteryIcon(cx, cy) {
     // Faint full-circle track behind the arc so the gauge reads as a
     // complete circle and the centred number looks symmetric.
@@ -261,8 +264,10 @@ function drawBatteryIcon(cx, cy) {
         render.drawCircle(bgColor, cx, cy, 11, 0, sweep);
     }
     const str = String(Math.round(batteryPercent));
-    const w = render.getTextWidth(str, batteryFont);
-    render.drawText(str, batteryFont, iconColor, cx - w / 2, cy - 7);
+    const three = str.length >= 3;
+    const f = three ? batteryFontSmall : batteryFont;
+    const w = render.getTextWidth(str, f);
+    render.drawText(str, f, iconColor, cx - w / 2, cy - (three ? 6 : 7));
 }
 
 function drawProgressBar(steps, average) {

@@ -21,6 +21,12 @@
 				"blocks": ["Basic Latin"]
 			},
 			{
+				"source": "./assets/VecTerminus12-Medium",
+				"size": 12,
+				"monochrome": true,
+				"blocks": ["Basic Latin"]
+			},
+			{
 				"source": "./assets/Cuyabra-Bold",
 				"size": 24,
 				"monochrome": true,
