@@ -12,13 +12,13 @@
 				"source": "./assets/RobotoCondensed-Bold",
 				"size": 76,
 				"monochrome": true,
-				"characterList": "./assets/time.json"
+				"blocks": ["Basic Latin"]
 			},
 			{
 				"source": "./assets/VecTerminus14-Medium",
 				"size": 14,
 				"monochrome": true,
-				"characterList": "./assets/digits.json"
+				"blocks": ["Basic Latin"]
 			},
 			{
 				"source": "./assets/Cuyabra-Bold",
