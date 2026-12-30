@@ -49,3 +49,8 @@ the Moddable XS interpreter premium; work per minute is identical (1 redraw +
 
 Original Vitality by Elijah Kang (@zameryth). Cuyabra Bold (c) Néstor Jairo
 Delgado Giraldo, SIL OFL 1.1.
+
+## AI assistance
+
+This recreation was generated with the assistance of the **Pi Coding Agent**
+(model `qwen4-35b-a3b`, served via Radiance).
