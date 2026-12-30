@@ -16,55 +16,61 @@ module.exports = [
         "type": "color",
         "messageKey": "KEY_FG_COLOR",
         "defaultValue": "0x000000",
-        "label": "Foreground Color"
+        "label": "Header background"
       },
       {
         "type": "color",
         "messageKey": "KEY_BG_COLOR",
         "defaultValue": "0x0055AA",
-        "label": "Background Color"
+        "label": "Body background"
       },
       {
         "type": "color",
         "messageKey": "KEY_TIME_COLOR",
         "defaultValue": "0xFFFFFF",
-        "label": "Time Color"
+        "label": "Time"
       },
       {
         "type": "color",
         "messageKey": "KEY_DATE_COLOR",
         "defaultValue": "0x00AAFF",
-        "label": "Date Color"
+        "label": "Date"
       },
       {
         "type": "color",
         "messageKey": "KEY_TEXT_COLOR",
         "defaultValue": "0xFFFFFF",
-        "label": "Text Color"
+        "label": "Health text"
       },
       {
         "type": "color",
         "messageKey": "KEY_ICON_COLOR",
         "defaultValue": "0xFFFFFF",
-        "label": "Icon Color"
+        "label": "Icons & battery"
+      },
+      {
+        "type": "color",
+        "messageKey": "KEY_GAUGE_COLOR",
+        "defaultValue": "0x7FAAD4",
+        "label": "Battery gauge track"
       },
       {
         "type": "color",
         "messageKey": "KEY_PROGRESS_COLOR",
         "defaultValue": "0x0055AA",
-        "label": "Progress Color"
+        "label": "Progress fill"
       },
       {
         "type": "color",
         "messageKey": "KEY_PROGRESS_BG_COLOR",
         "defaultValue": "0x00AAFF",
-        "label": "Progress Background Color"
+        "label": "Progress track"
       },
       {
         "type": "color",
         "messageKey": "KEY_AVERAGE_COLOR",
         "defaultValue": "0xFFFFFF",
-        "label": "Average Steps Marker Color"
+        "label": "Average marker"
       }
     ],
     "capabilities": ["COLOR"]
