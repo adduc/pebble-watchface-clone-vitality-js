@@ -50,12 +50,6 @@ module.exports = [
       },
       {
         "type": "color",
-        "messageKey": "KEY_GAUGE_COLOR",
-        "defaultValue": "0x7FAAD4",
-        "label": "Battery gauge track"
-      },
-      {
-        "type": "color",
         "messageKey": "KEY_PROGRESS_COLOR",
         "defaultValue": "0x0055AA",
         "label": "Progress fill"
