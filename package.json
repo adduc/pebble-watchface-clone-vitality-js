@@ -50,5 +50,8 @@
     "resources": {
       "media": []
     }
+  },
+  "scripts": {
+    "test": "node test/settings.test.js"
   }
 }
