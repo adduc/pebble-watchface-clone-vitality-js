@@ -41,7 +41,7 @@ toggle. Settings persist in `localStorage`.
 ## CPU effort
 
 Sampled from the host (`utime`+`stime` of `qemu-pebble` over 180 s windows):
-JS ≈ 12.35 CPU-s vs the native-C port's ≈ 10.18 per 3 minutes. The delta is
+JS ≈ 12.35 CPU-s vs the native-C replica's ≈ 10.18 per 3 minutes. The delta is
 the Moddable XS interpreter premium; work per minute is identical (1 redraw +
 6 health queries vs C's 5).
 
