@@ -55,7 +55,6 @@ const DEFAULT_SETTINGS = {
     dateColor: { r: 0x00, g: 0xaa, b: 0xff },
     textColor: { r: 0xff, g: 0xff, b: 0xff },
     iconColor: { r: 0xff, g: 0xff, b: 0xff },
-    gaugeColor: { r: 0x7f, g: 0xaa, b: 0xd4 },  // old icon+bg blend, now direct
     progressColor: { r: 0x00, g: 0x55, b: 0xaa },
     progressBgColor: { r: 0x00, g: 0xaa, b: 0xff },
     averageColor: { r: 0xff, g: 0xff, b: 0xff }
@@ -79,7 +78,7 @@ function saveSettings() {
 
 let settings = loadSettings();
 
-let fgColor, bgColor, timeColor, dateColor, textColor, iconColor, gaugeColor;
+let fgColor, bgColor, timeColor, dateColor, textColor, iconColor;
 let progressColor, progressBgColor, averageColor;
 
 function updateColors() {
@@ -90,7 +89,6 @@ function updateColors() {
     dateColor = c(settings.dateColor);
     textColor = c(settings.textColor);
     iconColor = c(settings.iconColor);
-    gaugeColor = c(settings.gaugeColor);
     progressColor = c(settings.progressColor);
     progressBgColor = c(settings.progressBgColor);
     averageColor = c(settings.averageColor);
@@ -255,7 +253,11 @@ const batteryFont = getFont("VecTerminus14-Medium", 14);
 function drawBatteryIcon(cx, cy) {
     // Faint full-circle track behind the arc so the gauge reads as a
     // complete circle and the centred number looks symmetric.
-    render.drawCircle(gaugeColor, cx, cy, 13, 0, 360);
+    const track = render.makeColor(
+        (settings.iconColor.r + settings.bgColor.r) >> 1,
+        (settings.iconColor.g + settings.bgColor.g) >> 1,
+        (settings.iconColor.b + settings.bgColor.b) >> 1);
+    render.drawCircle(track, cx, cy, 13, 0, 360);
     render.drawCircle(bgColor, cx, cy, 11, 0, 360);
     const sweep = Math.round(360 * batteryPercent / 100);
     if (sweep > 0) {
@@ -342,7 +344,7 @@ const MESSAGE_KEYS = [
     "KEY_LANGUAGE", "KEY_DATE_FORMAT", "KEY_LEADING_ZERO", "KEY_HOUR12", "KEY_BT_VIBRATE",
     "KEY_TOP_INFO", "KEY_MID_INFO", "KEY_BOT_INFO", "KEY_STEP_GOAL",
     "KEY_FG_COLOR", "KEY_BG_COLOR", "KEY_TIME_COLOR", "KEY_DATE_COLOR",
-    "KEY_TEXT_COLOR", "KEY_ICON_COLOR", "KEY_GAUGE_COLOR", "KEY_PROGRESS_COLOR",
+    "KEY_TEXT_COLOR", "KEY_ICON_COLOR", "KEY_PROGRESS_COLOR",
     "KEY_PROGRESS_BG_COLOR", "KEY_AVERAGE_COLOR"
 ];
 
@@ -372,7 +374,6 @@ new Message({
         if (v("KEY_DATE_COLOR") !== undefined) settings.dateColor = colorFromInt(v("KEY_DATE_COLOR"));
         if (v("KEY_TEXT_COLOR") !== undefined) settings.textColor = colorFromInt(v("KEY_TEXT_COLOR"));
         if (v("KEY_ICON_COLOR") !== undefined) settings.iconColor = colorFromInt(v("KEY_ICON_COLOR"));
-        if (v("KEY_GAUGE_COLOR") !== undefined) settings.gaugeColor = colorFromInt(v("KEY_GAUGE_COLOR"));
         if (v("KEY_PROGRESS_COLOR") !== undefined) settings.progressColor = colorFromInt(v("KEY_PROGRESS_COLOR"));
         if (v("KEY_PROGRESS_BG_COLOR") !== undefined) settings.progressBgColor = colorFromInt(v("KEY_PROGRESS_BG_COLOR"));
         if (v("KEY_AVERAGE_COLOR") !== undefined) settings.averageColor = colorFromInt(v("KEY_AVERAGE_COLOR"));
