@@ -1,5 +1,7 @@
 # vitality-js
 
+![Vitality watchface on Emery](screenshot.png)
+
 An **Alloy** (watch-side JavaScript, Poco graphics) recreation of Elijah
 Kang's **Vitality** watchface (v1.1, 2016) for **Pebble Time 2** (Emery,
 200×228). The original was native C for Basalt (144×168); this version is
