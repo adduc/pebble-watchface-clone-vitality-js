@@ -10,7 +10,7 @@
     "@rebble/clay": "^1.1.0"
   },
   "pebble": {
-    "displayName": "Vitality",
+    "displayName": "Vitality-JS",
     "uuid": "c6e37f24-de4d-4e2a-a735-234f8e955304",
     "projectType": "moddable",
     "sdkVersion": "3",
