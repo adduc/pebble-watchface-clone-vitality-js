@@ -43,7 +43,6 @@ const DEFAULT_SETTINGS = {
     language: 0,        // 0 EN, 1 ES, 2 DE, 3 NL, 4 FR, 5 IT
     dateFormat: 0,      // 0 "DayName, Month Day", 1 "DayName, Day Month"
     leadingZero: false,
-    hour12: false,
     btVibrate: false,
     topInfo: 0,         // 0 Steps, 1 Distance, 2 Calories,
     midInfo: 1,         // 3 Sleep, 4 Deep Sleep, 5 Active Time
@@ -301,8 +300,10 @@ function drawScreen(event) {
     render.fillRectangle(fgColor, 0, 0, render.width, HEADER_H);
 
     // Time: follow the watch's 12/24h preference, as the original did.
+    // There is no watchface setting for this; watch.hour12 is read on
+    // every draw, so a preference change takes effect on the next minute.
     let hours = now.getHours();
-    if (watch.hour12 || settings.hour12) hours = hours % 12 || 12;
+    if (watch.hour12) hours = hours % 12 || 12;
     const hourStr = settings.leadingZero ? String(hours).padStart(2, "0")
                                          : String(hours);
     drawCentered(`${hourStr}:${String(now.getMinutes()).padStart(2, "0")}`,
@@ -362,7 +363,9 @@ new Message({
         if (v("KEY_LANGUAGE") !== undefined) settings.language = Number(v("KEY_LANGUAGE"));
         if (v("KEY_DATE_FORMAT") !== undefined) settings.dateFormat = Number(v("KEY_DATE_FORMAT"));
         if (v("KEY_LEADING_ZERO") !== undefined) settings.leadingZero = v("KEY_LEADING_ZERO") === 1;
-        if (v("KEY_HOUR12") !== undefined) settings.hour12 = v("KEY_HOUR12") === 1;
+        // KEY_HOUR12 is deliberately unhandled: 12/24h follows watch.hour12.
+        // The key stays in MESSAGE_KEYS / package.json so the indices of
+        // the keys after it do not shift.
         if (v("KEY_BT_VIBRATE") !== undefined) settings.btVibrate = v("KEY_BT_VIBRATE") === 1;
         if (v("KEY_TOP_INFO") !== undefined) settings.topInfo = Number(v("KEY_TOP_INFO"));
         if (v("KEY_MID_INFO") !== undefined) settings.midInfo = Number(v("KEY_MID_INFO"));

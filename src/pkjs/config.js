@@ -109,12 +109,6 @@ module.exports = [
       },
       {
         "type": "toggle",
-        "messageKey": "KEY_HOUR12",
-        "label": "12-hour time",
-        "defaultValue": false
-      },
-      {
-        "type": "toggle",
         "messageKey": "KEY_BT_VIBRATE",
         "label": "BT Disconnect Vibration",
         "defaultValue": false

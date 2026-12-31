@@ -34,9 +34,10 @@ Emulator health/battery can be injected with `pebble emu-steps`,
 ## Settings (Clay)
 
 Same sections as the original: ten colors (1:1 with what's drawn), language,
-date format, leading zero, 12-hour time, BT-disconnect vibration, the three
-health slots, a daily step-goal slider, and a "reset to defaults on save"
-toggle. Settings persist in `localStorage`.
+date format, leading zero, BT-disconnect vibration, the three health slots,
+a daily step-goal slider, and a "reset to defaults on save" toggle. The
+12/24-hour display follows the watch's own clock preference (`watch.hour12`),
+so there is no 12-hour setting. Settings persist in `localStorage`.
 
 ## CPU effort
 
